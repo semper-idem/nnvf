@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "nnvf",
+  "version": "${version}",
+  "name": "nnvf",
+  "description": "",
+  "authors": [
+    ""
+  ],
+  "contact": {
+    "homepage": ""
+  },
+  "license": "MIT",
+  "icon": "assets/nnvf/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.sidem.nnvf.fabric.client.NnvfFabricClient"
+    ]
+  },
+  "mixins": [
+    "nnvf.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.20.5",
+    "java": ">=21"
+  }
+}

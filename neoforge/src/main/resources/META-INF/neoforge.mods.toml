@@ -1,0 +1,30 @@
+modLoader = "lowcodefml"
+loaderVersion = "[2,)"
+#issueTrackerURL = ""
+license = "MIT"
+
+[[mods]]
+modId = "nnvf"
+version = "${version}"
+displayName = "No Night-vision Flickering"
+authors = ""
+description = '''
+
+'''
+#logoFile = ""
+[[mixins]]
+config = "nnvf.mixins.json"
+
+[[dependencies.nnvf]]
+modId = "neoforge"
+mandatory = true
+versionRange = "[2,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.nnvf]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.5,)"
+ordering = "NONE"
+side = "BOTH"
