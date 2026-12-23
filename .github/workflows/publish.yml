@@ -27,7 +27,7 @@ jobs:
           submodules: true
 
       - name: Setup Java
-        uses: actions/setup-java@v2
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: 21
@@ -54,7 +54,7 @@ jobs:
           name: "${{env.RELEASE_NAME}}"
           version: "${{env.VERSION}}"
           version-type: release
-          files: fabric/build/libs/*-!(dev-shadow|sources).jar
+          files: fabric/build/libs/!(*-@(dev|dev-shadow|sources|javadoc)).jar
           loaders: fabric
           environment: client
           game-versions: "${{env.MINECRAFT_VERSION}}"
