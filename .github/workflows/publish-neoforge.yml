@@ -1,4 +1,4 @@
-name: Publish on GitHub, CurseForge & Modrinth
+name: Publish NeoForge
 
 on: [ workflow_dispatch ]
 
