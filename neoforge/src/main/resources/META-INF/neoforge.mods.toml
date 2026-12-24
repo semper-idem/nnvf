@@ -1,5 +1,5 @@
 modLoader = "lowcodefml"
-loaderVersion = "[2,)"
+loaderVersion = "[${neoforge_version},)"
 #issueTrackerURL = ""
 license = "MIT"
 
@@ -18,13 +18,13 @@ config = "nnvf.mixins.json"
 [[dependencies.nnvf]]
 modId = "neoforge"
 mandatory = true
-versionRange = "[2,)"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.nnvf]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.20.6,)"
+versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"

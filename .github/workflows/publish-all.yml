@@ -1,0 +1,79 @@
+name: Publish on GitHub, CurseForge & Modrinth
+
+on: [ workflow_dispatch ]
+
+env:
+  modrinth_token: ${{ secrets.PUBLISH_MODRINTH_TOKEN }}
+  curseforge_token: ${{ secrets.PUBLISH_CURSEFORGE_TOKEN }}
+  github_token: ${{ secrets.PUBLISH_GITHUB_TOKEN }}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Load Versioning Variables
+        run: cat gradle.properties >> "$GITHUB_ENV"
+
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+        with:
+          submodules: true
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: ${{env.java_distro}}
+          java-version: ${{env.java_version}}
+
+      - name: Make Gradle Wrapper Executable
+        if: ${{ runner.os != 'Windows' }}
+        run: chmod +x ./gradlew
+
+      - name: Build
+        run: ./gradlew clean build
+
+      - name: Publish Fabric
+        uses: Kira-NT/mc-publish@v3
+        with:
+          curseforge-id: ${{env.curseforge_id}}
+          curseforge-token: ${{env.curseforge_token}}
+
+          modrinth-id: ${{env.modrinth_id}}
+          modrinth-token: ${{env.modrinth_token}}
+
+          github-tag: v${{env.mod_version}}
+          github-token: ${{env.github_token}}
+
+          name: ${{env.mod_name}}-${{env.mod_version}}
+          version: ${{env.mod_version}}
+          version-type: release
+          files: fabric/build/libs/!(*-@(dev|dev-shadow|sources|javadoc)).jar
+          loaders: fabric
+          environment: client
+          game-versions: ${{env.minecraft_version}}
+          java: ${{env.java_version}}
+
+
+      - name: Publish NeoForge
+        uses: Kira-NT/mc-publish@v3
+        with:
+          curseforge-id: ${{env.curseforge_id}}
+          curseforge-token: ${{env.curseforge_token}}
+
+          modrinth-id: ${{env.modrinth_id}}
+          modrinth-token: ${{env.modrinth_token}}
+
+          github-tag: v${{env.mod_version}}
+          github-token: ${{env.github_token}}
+
+          name: ${{env.mod_name}}-${{env.mod_version}}
+          version: ${{env.mod_version}}
+          version-type: release
+          files: neoforge/build/libs/!(*-@(dev|dev-shadow|sources|javadoc)).jar
+          loaders: neoforge
+          environment: client
+          game-versions: ${{env.minecraft_version}}
+          java: ${{env.java_version}}
